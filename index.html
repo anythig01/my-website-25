@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAHIL.AI Studio — Photorealistic Interactive Portfolio (@itsme_anything01)</title>
+  <meta
+    name="description"
+    content="Walk inside Sahil Panwar's photorealistic AI production studio — explore AI Promotional Reels, Music & 2D Animations, Travel, AI Skills, Clipping, and Real Estate."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/walkthrough.css" />
+</head>
+<body>
+  <!-- Fullscreen Photorealistic AI Studio Video Stage -->
+  <div class="stage">
+    <video
+      id="studio-video"
+      src="assets/videos/studio-walkthrough.mp4"
+      poster="assets/thumbs/studio-walkthrough.jpg"
+      muted
+      playsinline
+      preload="auto"
+    ></video>
+    <div class="stage-vignette"></div>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="hud-pill">
+      <span class="brand-orb">S</span>
+      <div>
+        <div class="display-font" style="font-weight: 800; font-size: 0.94rem; line-height: 1.1;">
+          SAHIL<span style="color: var(--neon-1)">.AI</span> STUDIO
+        </div>
+        <div class="mono-font" style="font-size: 0.7rem; color: var(--text-muted);">
+          @itsme_anything01 • Photorealistic Walkthrough
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <div class="theme-switcher" title="Accent Mood">
+        <button class="theme-dot active" data-set-theme="cyber" title="Studio Cyan"></button>
+        <button class="theme-dot" data-set-theme="sunset" title="Warm Amber"></button>
+        <button class="theme-dot" data-set-theme="emerald" title="Emerald"></button>
+        <button class="theme-dot" data-set-theme="gold" title="Gold"></button>
+      </div>
+      <button id="auto-tour-btn" class="btn-hud" type="button">▶ Auto Tour</button>
+      <button id="toggle-shelf-btn" class="btn-hud" type="button">👁 Hide Cards</button>
+      <a href="shop3d.html" class="btn-hud">◈ 3D Free-Roam</a>
+      <a href="grid.html" class="btn-hud">⊞ Grid View</a>
+    </div>
+  </header>
+
+  <!-- Walkthrough Progress Indicator -->
+  <div class="walk-progress-wrap">
+    <div id="walk-zone-label" class="walk-zone-label mono-font">01 / Exterior Entrance &amp; Glass Doors</div>
+    <div class="walk-track"><div id="walk-fill" class="walk-fill"></div></div>
+  </div>
+
+  <!-- Interactive Studio Zone Panels -->
+  <main class="zone-layer">
+    <!-- Zone 0: Outside Storefront -->
+    <section id="panel-entrance" class="zone-panel active">
+      <div class="entrance-card">
+        <div class="mono-font" style="font-size: 0.74rem; color: var(--neon-1); letter-spacing: 0.12em;">
+          SAHIL PANWAR • VIDEO EDITOR &amp; AI SPECIALIST
+        </div>
+        <h1 class="display-font" style="margin: 8px 0 8px; font-size: 1.65rem;">
+          Welcome to My Creative Studio
+        </h1>
+        <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 0.92rem;">
+          Scroll down, press <strong>W / S</strong>, or click below to walk through the glass doors and explore every video section inside.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+          <button id="enter-studio-btn" class="btn-hud btn-hud-primary" type="button">
+            Walk Inside Studio →
+          </button>
+          <a href="grid.html" class="btn-hud">Browse All 34 Works</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zone 1: Left OLED Wall (Vertical 9:16 Reels) -->
+    <section id="panel-reels" class="zone-panel">
+      <div class="gallery-shelf">
+        <div class="shelf-header">
+          <div>
+            <div class="mono-font" style="font-size: 0.72rem; color: var(--neon-1); letter-spacing: 0.1em;">
+              STUDIO AISLE // VERTICAL 9:16 DISPLAY WALL
+            </div>
+            <h2 class="display-font" style="margin: 2px 0 0; font-size: 1.28rem;">
+              Explore Reels &amp; Commercial Sections
+            </h2>
+          </div>
+          <div id="reels-cats" class="shelf-cats"></div>
+        </div>
+        <div id="reels-strip" class="shelf-strip"></div>
+      </div>
+    </section>
+
+    <!-- Zone 2: Right Cinema Wall (16:9 Music & 2D Animation) -->
+    <section id="panel-cinema" class="zone-panel">
+      <div class="gallery-shelf">
+        <div class="shelf-header">
+          <div>
+            <div class="mono-font" style="font-size: 0.72rem; color: var(--neon-2); letter-spacing: 0.1em;">
+              CINEMA WALL // 16:9 WIDESCREEN SHOWCASE
+            </div>
+            <h2 class="display-font" style="margin: 2px 0 0; font-size: 1.28rem;">
+              Music Videos &amp; 2D Animations (7)
+            </h2>
+          </div>
+          <span class="mono-font" style="font-size: 0.76rem; color: var(--text-muted);">
+            Hover any screen to preview • Click for Full HD
+          </span>
+        </div>
+        <div id="cinema-strip" class="shelf-strip"></div>
+      </div>
+    </section>
+
+    <!-- Zone 3: Reception & Booking Desk -->
+    <section id="panel-reception" class="zone-panel">
+      <div class="reception-card">
+        <div class="mono-font" style="font-size: 0.75rem; color: var(--neon-1); letter-spacing: 0.12em;">
+          STUDIO RECEPTION // BOOKING DESK
+        </div>
+        <h2 class="display-font" style="margin: 8px 0 6px; font-size: 1.55rem;">
+          Let's Produce Your Next Edit
+        </h2>
+        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
+          Available for AI Promotional Reels, Music Videos, Travel Edits, Real Estate Promos, and After Effects / CapCut Post-Production.
+        </p>
+
+        <div class="contact-grid-mini">
+          <div class="contact-tile">
+            <div class="mono-font" style="font-size: 0.7rem; color: var(--neon-1);">INSTAGRAM DM</div>
+            <div style="font-weight: 700; margin: 3px 0 10px;">@itsme_anything01</div>
+            <a href="https://instagram.com/itsme_anything01" target="_blank" rel="noopener" class="btn-hud btn-hud-primary">
+              Message on IG ↗
+            </a>
+          </div>
+
+          <div class="contact-tile">
+            <div class="mono-font" style="font-size: 0.7rem; color: var(--neon-1);">DIRECT EMAIL</div>
+            <div style="font-weight: 700; margin: 3px 0 10px;">sahilwwe4@gmail.com</div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button id="walk-copy-email" class="btn-hud" type="button">Copy</button>
+              <a href="mailto:sahilwwe4@gmail.com" class="btn-hud btn-hud-primary">Mail ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Section Teleport Dock -->
+  <nav class="zone-dock" aria-label="Studio Sections">
+    <button class="zone-btn active" data-zone="entrance" type="button">Entrance</button>
+    <button class="zone-btn" data-zone="ai-promo" type="button">AI Promos (7)</button>
+    <button class="zone-btn" data-zone="music-videos" type="button">Music &amp; 2D (7)</button>
+    <button class="zone-btn" data-zone="travel" type="button">Travel (7)</button>
+    <button class="zone-btn" data-zone="ai-skills" type="button">AI Skills (6)</button>
+    <button class="zone-btn" data-zone="clipping" type="button">Clipping (2)</button>
+    <button class="zone-btn" data-zone="brand-ads" type="button">Brand (2)</button>
+    <button class="zone-btn" data-zone="real-estate" type="button">Real Estate (1)</button>
+    <button class="zone-btn" data-zone="workflow" type="button">Workflow (2)</button>
+    <button class="zone-btn" data-zone="reception" type="button">Booking Desk</button>
+  </nav>
+
+  <!-- Cinema Lightbox Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <div id="modal-badge" class="mono-font" style="font-size: 0.76rem; color: var(--neon-1);"></div>
+            <h3 id="modal-title" style="margin: 4px 0 0; font-size: 1.2rem;"></h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button id="modal-prev" class="modal-close" title="Previous" type="button">‹</button>
+            <button id="modal-next" class="modal-close" title="Next" type="button">›</button>
+            <button id="modal-close" class="modal-close" title="Close" type="button">✕</button>
+          </div>
+        </div>
+        <div id="modal-media" class="modal-media"></div>
+        <div class="modal-footer">
+          <p id="modal-desc" style="margin: 0; color: var(--text-muted); max-width: 64ch; font-size: 0.92rem;"></p>
+          <div id="modal-tools" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/projects.js?v=3"></script>
+  <script src="js/walkthrough.js"></script>
+</body>
+</html>

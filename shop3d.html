@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAHIL.AI Studio Shop — 3D Interactive Portfolio (@itsme_anything01)</title>
+  <meta
+    name="description"
+    content="Walk inside Sahil Panwar's 3D creative studio shop — explore AI Promotional Reels, Music & 2D Animations, Travel & Adventure, AI Skills, Clipping, and Real Estate."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
+  <!-- Fullscreen 3D WebGL Shop Canvas -->
+  <canvas id="shop-canvas" aria-label="3D Studio Shop Showcase"></canvas>
+
+  <!-- WebGL Fallback (only shown if WebGL unavailable) -->
+  <div id="webgl-fallback" class="modal-backdrop" style="display: none;">
+    <div class="modal-dialog" style="max-width: 480px;">
+      <div class="modal-content" style="text-align: center;">
+        <h3>3D Graphics Unavailable</h3>
+        <p style="color: var(--text-muted);">Opening the full portfolio grid view works on all devices.</p>
+        <a href="grid.html" class="btn-hud btn-hud-primary">Open Portfolio Grid View →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="hud-pill">
+      <span class="brand-orb">S</span>
+      <div>
+        <div class="display-font" style="font-weight: 800; font-size: 0.95rem; line-height: 1.1;">
+          SAHIL<span style="color: var(--neon-1)">.AI</span> STUDIO SHOP
+        </div>
+        <div class="mono-font" style="font-size: 0.7rem; color: var(--text-muted);">
+          @itsme_anything01 • 34 Live Displays
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <div class="theme-switcher" title="Switch 3D Neon Shop Theme">
+        <button class="theme-dot active" data-set-theme="cyber" title="Cyber Prism"></button>
+        <button class="theme-dot" data-set-theme="sunset" title="Electric Sunset"></button>
+        <button class="theme-dot" data-set-theme="emerald" title="Toxic Emerald"></button>
+        <button class="theme-dot" data-set-theme="gold" title="Solar Gold"></button>
+      </div>
+      <a href="index.html" class="btn-hud">✦ Cinema Walkthrough</a>
+      <a href="grid.html" class="btn-hud">⊞ Grid View</a>
+      <button id="open-contact-btn" class="btn-hud btn-hud-primary" type="button">Hire / Book</button>
+    </div>
+  </header>
+
+  <!-- Hover Info Tooltip -->
+  <div id="hover-hud" class="hover-hud">
+    <div id="hover-hud-meta" class="hover-hud-meta mono-font"></div>
+    <div id="hover-hud-title" class="hover-hud-title"></div>
+  </div>
+
+  <!-- Outside Entrance Prompt -->
+  <div id="entrance-banner" class="entrance-banner">
+    <div class="mono-font" style="font-size: 0.75rem; color: var(--neon-1); letter-spacing: 0.1em;">
+      WELCOME TO SAHIL PANWAR'S 3D STUDIO
+    </div>
+    <h1 class="display-font" style="margin: 6px 0 8px; font-size: 1.45rem;">
+      Walk Up to Open the Doors
+    </h1>
+    <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--text-muted);">
+      Use <strong>W A S D</strong> / <strong>Scroll</strong> to walk inside, <strong>Drag</strong> to look left &amp; right, and <strong>Click</strong> any live video screen.
+    </p>
+    <button id="enter-shop-btn" class="btn-hud btn-hud-primary" type="button">
+      Walk Inside Shop →
+    </button>
+  </div>
+
+  <!-- Controls Hint -->
+  <div class="controls-hint mono-font">
+    W A S D / Scroll: Walk • Drag: Look Around • Click Screen: Watch HD
+  </div>
+
+  <!-- Mobile Touch D-Pad -->
+  <div class="touch-pad" aria-label="Movement Controls">
+    <div></div>
+    <button class="touch-btn" data-move="up" type="button">▲</button>
+    <div></div>
+    <button class="touch-btn" data-move="left" type="button">◄</button>
+    <button class="touch-btn" data-move="down" type="button">▼</button>
+    <button class="touch-btn" data-move="right" type="button">►</button>
+  </div>
+
+  <!-- Bottom Quick-Walk Section Dock -->
+  <nav class="zone-dock" aria-label="Shop Sections">
+    <button class="zone-btn active" data-zone="outside" type="button">Entrance</button>
+    <button class="zone-btn" data-zone="ai-promo" type="button">AI Promos (7)</button>
+    <button class="zone-btn" data-zone="music-videos" type="button">Music &amp; 2D (7)</button>
+    <button class="zone-btn" data-zone="travel" type="button">Travel (7)</button>
+    <button class="zone-btn" data-zone="ai-skills" type="button">AI Skills (6)</button>
+    <button class="zone-btn" data-zone="clipping-brand" type="button">Clipping &amp; Brand (4)</button>
+    <button class="zone-btn" data-zone="real-estate" type="button">Real Estate &amp; Workflow (3)</button>
+    <button class="zone-btn" data-zone="contact" type="button">Booking Desk</button>
+  </nav>
+
+  <!-- Cinema Lightbox Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <div id="modal-badge" class="mono-font" style="font-size: 0.76rem; color: var(--neon-1);"></div>
+            <h3 id="modal-title" style="margin: 4px 0 0; font-size: 1.2rem;"></h3>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <button id="modal-prev" class="modal-close" title="Previous" type="button">‹</button>
+            <button id="modal-next" class="modal-close" title="Next" type="button">›</button>
+            <button id="modal-close" class="modal-close" title="Close" type="button">✕</button>
+          </div>
+        </div>
+        <div id="modal-media" class="modal-media"></div>
+        <div class="modal-footer">
+          <p id="modal-desc" style="margin: 0; color: var(--text-muted); max-width: 64ch; font-size: 0.92rem;"></p>
+          <div id="modal-tools" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Book Sahil Panwar">
+    <div class="modal-dialog" style="max-width: 560px;">
+      <div class="modal-content">
+        <div class="modal-top">
+          <div>
+            <div class="mono-font" style="font-size: 0.76rem; color: var(--neon-1);">SAHIL PANWAR // BOOKING DESK</div>
+            <h3 style="margin: 4px 0 0; font-size: 1.3rem;">Let's Create Your Next Video</h3>
+          </div>
+          <button id="close-contact-btn" class="modal-close" type="button">✕</button>
+        </div>
+
+        <div class="contact-sheet">
+          <div class="contact-row">
+            <div>
+              <div class="mono-font" style="font-size: 0.74rem; color: var(--neon-1);">INSTAGRAM DM</div>
+              <div style="font-weight: 700; font-size: 1.05rem;">@itsme_anything01</div>
+            </div>
+            <a href="https://instagram.com/itsme_anything01" target="_blank" rel="noopener" class="btn-hud btn-hud-primary">
+              Open IG ↗
+            </a>
+          </div>
+
+          <div class="contact-row">
+            <div>
+              <div class="mono-font" style="font-size: 0.74rem; color: var(--neon-1);">EMAIL</div>
+              <div style="font-weight: 700; font-size: 1.05rem;">sahilwwe4@gmail.com</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button id="shop-copy-email" class="btn-hud" type="button">Copy</button>
+              <a href="mailto:sahilwwe4@gmail.com" class="btn-hud btn-hud-primary">Mail ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/vendor/Reflector.js"></script>
+  <script src="js/vendor/RoomEnvironment.js"></script>
+  <script src="js/vendor/CopyShader.js"></script>
+  <script src="js/vendor/LuminosityHighPassShader.js"></script>
+  <script src="js/vendor/Pass.js"></script>
+  <script src="js/vendor/ShaderPass.js"></script>
+  <script src="js/vendor/RenderPass.js"></script>
+  <script src="js/vendor/EffectComposer.js"></script>
+  <script src="js/vendor/UnrealBloomPass.js"></script>
+  <script src="data/projects.js?v=3"></script>
+  <script src="js/shop3d.js"></script>
+</body>
+</html>
