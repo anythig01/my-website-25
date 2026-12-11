@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAHIL.AI Studio — Photorealistic Interactive Portfolio (@itsme_anything01)</title>
+  <title>Sahil Panwar (@itsme_anything01) — Video Editor &amp; AI Creative Specialist</title>
   <meta
     name="description"
-    content="Walk inside Sahil Panwar's photorealistic AI production studio — explore AI Promotional Reels, Music & 2D Animations, Travel, AI Skills, Clipping, and Real Estate."
+    content="Dynamic portfolio of Sahil Panwar — Video Editor, AI Filmmaker, After Effects &amp; CapCut Specialist, and AI Graphic Designer."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,145 +14,380 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="css/walkthrough.css" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Fullscreen Photorealistic AI Studio Video Stage -->
-  <div class="stage">
-    <video
-      id="studio-video"
-      src="assets/videos/studio-walkthrough.mp4"
-      poster="assets/thumbs/studio-walkthrough.jpg"
-      muted
-      playsinline
-      preload="auto"
-    ></video>
-    <div class="stage-vignette"></div>
-  </div>
+  <!-- Interactive Neon Aurora & Particle Background -->
+  <canvas id="aurora-canvas"></canvas>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+  <div class="noise-overlay"></div>
 
-  <!-- Top HUD -->
-  <header class="hud-top">
-    <div class="hud-pill">
-      <span class="brand-orb">S</span>
-      <div>
-        <div class="display-font" style="font-weight: 800; font-size: 0.94rem; line-height: 1.1;">
-          SAHIL<span style="color: var(--neon-1)">.AI</span> STUDIO
-        </div>
-        <div class="mono-font" style="font-size: 0.7rem; color: var(--text-muted);">
-          @itsme_anything01 • Photorealistic Walkthrough
-        </div>
-      </div>
-    </div>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark">
+        <span class="brand-orb">S</span>
+        <span class="display-font">SAHIL<span style="color: var(--neon-1)">.AI</span></span>
+      </a>
 
-    <div class="hud-actions">
-      <div class="theme-switcher" title="Accent Mood">
-        <button class="theme-dot active" data-set-theme="cyber" title="Studio Cyan"></button>
-        <button class="theme-dot" data-set-theme="sunset" title="Warm Amber"></button>
-        <button class="theme-dot" data-set-theme="emerald" title="Emerald"></button>
-        <button class="theme-dot" data-set-theme="gold" title="Gold"></button>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="walkthrough.html" style="color: var(--neon-1); font-weight: 700;">✦ Studio Walkthrough</a>
+        <a href="shop3d.html">◈ 3D Free-Roam</a>
+        <a href="#work">Projects</a>
+        <a href="#work" data-jump-category="ai-promo">AI Promo Reels</a>
+        <a href="#pipeline">AI Workflow</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="theme-switcher" title="Switch Glowing Color Theme" aria-label="Theme Switcher">
+          <button class="theme-dot active" data-set-theme="cyber" title="Cyber Prism (Cyan / Magenta)"></button>
+          <button class="theme-dot" data-set-theme="sunset" title="Electric Sunset (Amber / Pink)"></button>
+          <button class="theme-dot" data-set-theme="emerald" title="Toxic Emerald (Neon Green / Cyan)"></button>
+          <button class="theme-dot" data-set-theme="gold" title="Solar Gold (Gold / Crimson)"></button>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
       </div>
-      <button id="auto-tour-btn" class="btn-hud" type="button">▶ Auto Tour</button>
-      <button id="toggle-shelf-btn" class="btn-hud" type="button">👁 Hide Cards</button>
-      <a href="shop3d.html" class="btn-hud">◈ 3D Free-Roam</a>
-      <a href="grid.html" class="btn-hud">⊞ Grid View</a>
     </div>
   </header>
 
-  <!-- Walkthrough Progress Indicator -->
-  <div class="walk-progress-wrap">
-    <div id="walk-zone-label" class="walk-zone-label mono-font">01 / Exterior Entrance &amp; Glass Doors</div>
-    <div class="walk-track"><div id="walk-fill" class="walk-fill"></div></div>
-  </div>
-
-  <!-- Interactive Studio Zone Panels -->
-  <main class="zone-layer">
-    <!-- Zone 0: Outside Storefront -->
-    <section id="panel-entrance" class="zone-panel active">
-      <div class="entrance-card">
-        <div class="mono-font" style="font-size: 0.74rem; color: var(--neon-1); letter-spacing: 0.12em;">
-          SAHIL PANWAR • VIDEO EDITOR &amp; AI SPECIALIST
-        </div>
-        <h1 class="display-font" style="margin: 8px 0 8px; font-size: 1.65rem;">
-          Welcome to My Creative Studio
-        </h1>
-        <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 0.92rem;">
-          Scroll down, press <strong>W / S</strong>, or click below to walk through the glass doors and explore every video section inside.
-        </p>
-        <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-          <button id="enter-studio-btn" class="btn-hud btn-hud-primary" type="button">
-            Walk Inside Studio →
-          </button>
-          <a href="grid.html" class="btn-hud">Browse All 34 Works</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Zone 1: Left OLED Wall (Vertical 9:16 Reels) -->
-    <section id="panel-reels" class="zone-panel">
-      <div class="gallery-shelf">
-        <div class="shelf-header">
-          <div>
-            <div class="mono-font" style="font-size: 0.72rem; color: var(--neon-1); letter-spacing: 0.1em;">
-              STUDIO AISLE // VERTICAL 9:16 DISPLAY WALL
-            </div>
-            <h2 class="display-font" style="margin: 2px 0 0; font-size: 1.28rem;">
-              Explore Reels &amp; Commercial Sections
-            </h2>
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill mono-font">
+            <span class="pulse-dot"></span>
+            <span>Available for Reels, Ads &amp; AI Videos</span>
           </div>
-          <div id="reels-cats" class="shelf-cats"></div>
-        </div>
-        <div id="reels-strip" class="shelf-strip"></div>
-      </div>
-    </section>
 
-    <!-- Zone 2: Right Cinema Wall (16:9 Music & 2D Animation) -->
-    <section id="panel-cinema" class="zone-panel">
-      <div class="gallery-shelf">
-        <div class="shelf-header">
-          <div>
-            <div class="mono-font" style="font-size: 0.72rem; color: var(--neon-2); letter-spacing: 0.1em;">
-              CINEMA WALL // 16:9 WIDESCREEN SHOWCASE
-            </div>
-            <h2 class="display-font" style="margin: 2px 0 0; font-size: 1.28rem;">
-              Music Videos &amp; 2D Animations (7)
-            </h2>
+          <h1 class="display-font">
+            Hi, I'm <span class="gradient-text">Sahil Panwar</span>
+          </h1>
+
+          <div class="role-rotator">
+            <span>Role:</span>
+            <span id="role-rotator" class="role-badge">Video Editor &amp; AI Specialist</span>
           </div>
-          <span class="mono-font" style="font-size: 0.76rem; color: var(--text-muted);">
-            Hover any screen to preview • Click for Full HD
-          </span>
-        </div>
-        <div id="cinema-strip" class="shelf-strip"></div>
-      </div>
-    </section>
 
-    <!-- Zone 3: Reception & Booking Desk -->
-    <section id="panel-reception" class="zone-panel">
-      <div class="reception-card">
-        <div class="mono-font" style="font-size: 0.75rem; color: var(--neon-1); letter-spacing: 0.12em;">
-          STUDIO RECEPTION // BOOKING DESK
-        </div>
-        <h2 class="display-font" style="margin: 8px 0 6px; font-size: 1.55rem;">
-          Let's Produce Your Next Edit
-        </h2>
-        <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">
-          Available for AI Promotional Reels, Music Videos, Travel Edits, Real Estate Promos, and After Effects / CapCut Post-Production.
-        </p>
+          <p class="hero-desc">
+            I craft high-retention <strong>Video Edits</strong>, <strong>AI Music Videos</strong>,
+            <strong>Travel &amp; Clipping Reels</strong>, <strong>Real Estate Promos</strong>, and <strong>Brand Visuals</strong> —
+            combining generative AI workflows with pro post-production in <strong>Adobe After Effects</strong> &amp; <strong>CapCut</strong>.
+          </p>
 
-        <div class="contact-grid-mini">
-          <div class="contact-tile">
-            <div class="mono-font" style="font-size: 0.7rem; color: var(--neon-1);">INSTAGRAM DM</div>
-            <div style="font-weight: 700; margin: 3px 0 10px;">@itsme_anything01</div>
-            <a href="https://instagram.com/itsme_anything01" target="_blank" rel="noopener" class="btn-hud btn-hud-primary">
-              Message on IG ↗
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">Explore Categorized Work ↓</a>
+            <a href="walkthrough.html" class="btn btn-ghost">✦ Studio Walkthrough</a>
+            <a
+              href="https://instagram.com/itsme_anything01"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-ghost"
+            >
+              Instagram @itsme_anything01 ↗
             </a>
           </div>
 
-          <div class="contact-tile">
-            <div class="mono-font" style="font-size: 0.7rem; color: var(--neon-1);">DIRECT EMAIL</div>
-            <div style="font-weight: 700; margin: 3px 0 10px;">sahilwwe4@gmail.com</div>
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button id="walk-copy-email" class="btn-hud" type="button">Copy</button>
-              <a href="mailto:sahilwwe4@gmail.com" class="btn-hud btn-hud-primary">Mail ↗</a>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <div class="stat-value display-font">32+</div>
+              <div class="stat-label">Full Reels, AI Promos &amp; 2D</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value display-font">7 Categories</div>
+              <div class="stat-label">AI Promos, Music, Travel &amp; More</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-value display-font">9:16 &amp; 16:9</div>
+              <div class="stat-label">Reels, Shorts &amp; Cinema</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Featured Showreel -->
+        <div class="showreel-shell">
+          <div class="showreel-card">
+            <div class="showreel-topbar mono-font">
+              <span style="display: inline-flex; align-items: center; gap: 8px;">
+                <span class="equalizer" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </span>
+                <span>FEATURED SHOWREEL</span>
+              </span>
+              <button id="showreel-expand" class="btn btn-ghost btn-sm" type="button">
+                Watch Fullscreen ⤢
+              </button>
+            </div>
+
+            <div class="showreel-video-wrap">
+              <video id="showreel-video" muted loop autoplay playsinline></video>
+              <div class="showreel-overlay">
+                <div>
+                  <div id="showreel-sub" class="showreel-sub mono-font">FLAGSHIP AI FILM</div>
+                  <h2 id="showreel-title" class="showreel-title">Ajnabi — Official AI Music Video</h2>
+                </div>
+              </div>
+            </div>
+
+            <div id="showreel-tabs" class="showreel-tabs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorized Portfolio Showcase -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-font">// CURATED ARCHIVE</span>
+            <h2 class="section-title display-font">
+              Categorized <span class="gradient-text">Projects &amp; Reels</span>
+            </h2>
+            <p class="section-sub">
+              Hover any video card for a live preview, or click to watch in the full-resolution cinema player.
+            </p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div id="filter-pills" class="filter-pills" role="tablist" aria-label="Project Categories"></div>
+          <div class="search-box">
+            <input
+              id="project-search"
+              type="search"
+              placeholder="Search edits, AI, Rishikesh, reels..."
+              aria-label="Search projects"
+            />
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+
+        <div id="empty-state" class="glow-panel" style="display: none; text-align: center; margin-top: 20px;">
+          <h3>No matching projects found</h3>
+          <p>Try clearing the search box or switching back to "All Work".</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI-to-Edit Workflow & Case Studies -->
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-font">// BEHIND THE SCENES</span>
+            <h2 class="section-title display-font">
+              AI <span class="gradient-text">Workflow &amp; Breakdowns</span>
+            </h2>
+            <p class="section-sub">
+              How complex projects like the Ajnabi AI Music Video and 4K visuals are built from prompt to final cut. Hover to preview or click to watch.
+            </p>
+          </div>
+        </div>
+
+        <div id="workflow-cases" class="workflow-cases"></div>
+
+        <div class="pipeline-grid">
+          <div class="glow-panel">
+            <div class="step-num mono-font">01 // CONCEPT</div>
+            <h3>Storyboarding &amp; Hooks</h3>
+            <p>
+              Designing viral first-3-second hooks, script pacing, and multi-scene shot lists tailored for Reels, Shorts, or Music Videos.
+            </p>
+          </div>
+
+          <div class="glow-panel">
+            <div class="step-num mono-font">02 // GENERATE</div>
+            <h3>AI Video &amp; Visual Synthesis</h3>
+            <p>
+              Crafting consistent characters, cinematic environments, product CGI, and bespoke graphics using modern AI video &amp; image pipelines.
+            </p>
+          </div>
+
+          <div class="glow-panel">
+            <div class="step-num mono-font">03 // POST-PROD</div>
+            <h3>After Effects &amp; CapCut</h3>
+            <p>
+              Precision beat-sync cuts, velocity speed ramps, HUD motion overlays, color grading, Hinglish captions, and punchy SFX.
+            </p>
+          </div>
+
+          <div class="glow-panel">
+            <div class="step-num mono-font">04 // DELIVER</div>
+            <h3>Multi-Format Mastery</h3>
+            <p>
+              Exported crisp in 9:16 vertical for Instagram &amp; YouTube Shorts, 16:9 cinema widescreen, plus matching 4K thumbnails &amp; carousels.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolkit & Skills -->
+    <section id="toolkit" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-font">// ARSENAL</span>
+            <h2 class="section-title display-font">
+              Skills &amp; <span class="gradient-text">Creative Stack</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="glow-panel">
+            <div class="skill-head">
+              <span class="skill-icon">Ae</span>
+              <span class="skill-level mono-font">MOTION &amp; VFX</span>
+            </div>
+            <h3>Adobe After Effects</h3>
+            <p>Motion graphics, neon HUD overlays, visual effects compositing, kinetic typography, and smooth transitions.</p>
+            <div class="meter"><span style="width: 92%"></span></div>
+          </div>
+
+          <div class="glow-panel">
+            <div class="skill-head">
+              <span class="skill-icon">AI</span>
+              <span class="skill-level mono-font">SPECIALIST</span>
+            </div>
+            <h3>Generative AI Video</h3>
+            <p>Prompt-to-cinema workflows, multi-angle storytelling, character consistency, AI music videos, and product visuals.</p>
+            <div class="meter"><span style="width: 96%"></span></div>
+          </div>
+
+          <div class="glow-panel">
+            <div class="skill-head">
+              <span class="skill-icon">Cc</span>
+              <span class="skill-level mono-font">RETENTION</span>
+            </div>
+            <h3>CapCut Pro &amp; Reels</h3>
+            <p>High-velocity social edits, beat-synced montages, dynamic Hinglish captions, and trend-ready commercial reels.</p>
+            <div class="meter"><span style="width: 95%"></span></div>
+          </div>
+
+          <div class="glow-panel">
+            <div class="skill-head">
+              <span class="skill-icon">Gd</span>
+              <span class="skill-level mono-font">BRANDING</span>
+            </div>
+            <h3>AI Graphic Design</h3>
+            <p>4K YouTube thumbnails, Instagram carousels, brand kits, posters, logos, and clean visual retouching.</p>
+            <div class="meter"><span style="width: 91%"></span></div>
+          </div>
+
+          <div class="glow-panel">
+            <div class="skill-head">
+              <span class="skill-icon">Fx</span>
+              <span class="skill-level mono-font">AUDIO</span>
+            </div>
+            <h3>Sound Design &amp; Beat-Sync</h3>
+            <p>Risers, whooshes, dialogue clarity, cinematic impacts, and frame-accurate music synchronization.</p>
+            <div class="meter"><span style="width: 90%"></span></div>
+          </div>
+
+          <div class="glow-panel">
+            <div class="skill-head">
+              <span class="skill-icon">4K</span>
+              <span class="skill-level mono-font">COMMERCIAL</span>
+            </div>
+            <h3>Brand, Property &amp; Travel</h3>
+            <p>Real estate showcases, fashion brand ads, drone/GoPro action edits, and documentary storytelling.</p>
+            <div class="meter"><span style="width: 93%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker mono-font">// LET'S COLLABORATE</span>
+            <h2 class="section-title display-font">
+              Ready to Make Your Next <span class="gradient-text">Viral Edit?</span>
+            </h2>
+            <p class="section-sub">
+              Reach out directly on Instagram or Email — whether you need Reels, AI Music Videos, Brand Ads, Real Estate promos, or Graphic Design.
+            </p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards">
+            <a
+              href="https://instagram.com/itsme_anything01"
+              target="_blank"
+              rel="noopener"
+              class="contact-card"
+            >
+              <div>
+                <div class="contact-label mono-font">Instagram DM</div>
+                <div class="contact-value">@itsme_anything01</div>
+                <div style="color: var(--text-muted); font-size: 0.86rem; margin-top: 4px;">
+                  Fastest way to connect for reels &amp; collabs
+                </div>
+              </div>
+              <span class="btn btn-primary btn-sm">Open IG ↗</span>
+            </a>
+
+            <div class="contact-card" style="cursor: default;">
+              <div>
+                <div class="contact-label mono-font">Direct Email</div>
+                <div class="contact-value">sahilwwe4@gmail.com</div>
+                <div style="color: var(--text-muted); font-size: 0.86rem; margin-top: 4px;">
+                  Send raw footage links, briefs, or brand inquiries
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="copy-email-btn" class="btn btn-ghost btn-sm" type="button">Copy</button>
+                <a href="mailto:sahilwwe4@gmail.com" class="btn btn-primary btn-sm">Mail ↗</a>
+              </div>
+            </div>
+
+            <div class="glow-panel">
+              <div class="step-num mono-font">FUTURE READY</div>
+              <h3>Growing Showcase</h3>
+              <p>
+                New AI films, brand commercials, and graphic packs are added regularly via <code>data/projects.js</code>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Project Inquiry Builder -->
+          <div class="brief-box">
+            <div class="contact-label mono-font">Quick Project Brief</div>
+            <h3 style="margin: 6px 0 4px;">Tell Me What You Need Edited</h3>
+            <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">
+              Pick a category and describe your video or design idea — send via Email or copy straight into an Instagram DM.
+            </p>
+
+            <div class="brief-types">
+              <button class="brief-chip active" data-type="Instagram Reel / Short" type="button">Reel / Short</button>
+              <button class="brief-chip" data-type="AI Music Video" type="button">AI Music Video</button>
+              <button class="brief-chip" data-type="Brand / Fashion Ad" type="button">Brand Ad</button>
+              <button class="brief-chip" data-type="Real Estate Reel" type="button">Real Estate</button>
+              <button class="brief-chip" data-type="AI Graphics / Thumbnail" type="button">AI Graphics</button>
+            </div>
+
+            <textarea
+              id="brief-input"
+              class="brief-textarea"
+              placeholder="Example: Need a 30-second high-energy property reel with glowing captions and beat-synced cuts..."
+            ></textarea>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <button id="send-email-brief" class="btn btn-primary" type="button">
+                Send via Email ↗
+              </button>
+              <button id="copy-ig-brief" class="btn btn-ghost" type="button">
+                Copy Brief &amp; Open @itsme_anything01
+              </button>
             </div>
           </div>
         </div>
@@ -160,39 +395,38 @@
     </section>
   </main>
 
-  <!-- Bottom Section Teleport Dock -->
-  <nav class="zone-dock" aria-label="Studio Sections">
-    <button class="zone-btn active" data-zone="entrance" type="button">Entrance</button>
-    <button class="zone-btn" data-zone="ai-promo" type="button">AI Promos (7)</button>
-    <button class="zone-btn" data-zone="music-videos" type="button">Music &amp; 2D (7)</button>
-    <button class="zone-btn" data-zone="travel" type="button">Travel (7)</button>
-    <button class="zone-btn" data-zone="ai-skills" type="button">AI Skills (6)</button>
-    <button class="zone-btn" data-zone="clipping" type="button">Clipping (2)</button>
-    <button class="zone-btn" data-zone="brand-ads" type="button">Brand (2)</button>
-    <button class="zone-btn" data-zone="real-estate" type="button">Real Estate (1)</button>
-    <button class="zone-btn" data-zone="workflow" type="button">Workflow (2)</button>
-    <button class="zone-btn" data-zone="reception" type="button">Booking Desk</button>
-  </nav>
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong class="display-font">SAHIL PANWAR</strong> • Video Editor &amp; AI Creative Specialist
+      </div>
+      <div class="mono-font" style="font-size: 0.8rem;">
+        @itsme_anything01 • sahilwwe4@gmail.com
+      </div>
+    </div>
+  </footer>
 
-  <!-- Cinema Lightbox Modal -->
+  <!-- Cinematic Project Lightbox Modal -->
   <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
       <div class="modal-content">
         <div class="modal-top">
           <div>
-            <div id="modal-badge" class="mono-font" style="font-size: 0.76rem; color: var(--neon-1);"></div>
-            <h3 id="modal-title" style="margin: 4px 0 0; font-size: 1.2rem;"></h3>
+            <div id="modal-badge" class="contact-label mono-font"></div>
+            <h3 id="modal-title" style="margin: 4px 0 0; font-size: 1.25rem;"></h3>
           </div>
           <div style="display: flex; align-items: center; gap: 8px;">
-            <button id="modal-prev" class="modal-close" title="Previous" type="button">‹</button>
-            <button id="modal-next" class="modal-close" title="Next" type="button">›</button>
+            <button id="modal-prev" class="modal-close" title="Previous project" type="button">‹</button>
+            <button id="modal-next" class="modal-close" title="Next project" type="button">›</button>
             <button id="modal-close" class="modal-close" title="Close" type="button">✕</button>
           </div>
         </div>
+
         <div id="modal-media" class="modal-media"></div>
+
         <div class="modal-footer">
-          <p id="modal-desc" style="margin: 0; color: var(--text-muted); max-width: 64ch; font-size: 0.92rem;"></p>
-          <div id="modal-tools" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+          <p id="modal-desc" style="margin: 0; color: var(--text-muted); max-width: 66ch; font-size: 0.94rem;"></p>
+          <div id="modal-tools" class="card-tools" style="padding-top: 0;"></div>
         </div>
       </div>
     </div>
@@ -201,6 +435,6 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data/projects.js?v=3"></script>
-  <script src="js/walkthrough.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
