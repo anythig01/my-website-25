@@ -7,6 +7,11 @@ import sys
 
 
 class RangeHTTPRequestHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        if self.path.split("?")[0].endswith(("/", ".html", ".js", ".css")):
+            self.send_header("Cache-Control", "no-store, no-cache, must-revalidate")
+        super().end_headers()
+
     def send_head(self):
         path = self.translate_path(self.path)
         if os.path.isdir(path):

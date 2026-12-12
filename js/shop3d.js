@@ -963,11 +963,7 @@
     modalBadge.textContent = `${item.badge} • ${item.aspect} • ${item.duration}`;
     modalDesc.textContent = item.summary;
     modalTools.innerHTML = item.tools.map((t) => `<span class="tool-tag">${t}</span>`).join("");
-    modalMedia.innerHTML = `
-      <video controls autoplay playsinline poster="${item.thumbSrc}">
-        <source src="${item.videoSrc}" type="video/mp4" />
-      </video>
-    `;
+    window.renderProtectedVideo(modalMedia, item.videoSrc, item.thumbSrc);
     modalBackdrop.classList.add("open");
   }
 

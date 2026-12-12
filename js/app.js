@@ -366,13 +366,9 @@
     els.modalTools.innerHTML = project.tools.map((t) => `<span class="tool-tag">${t}</span>`).join("");
 
     if (project.type === "video") {
-      els.modalMedia.innerHTML = `
-        <video controls autoplay playsinline poster="${project.thumbSrc}">
-          <source src="${project.videoSrc}" type="video/mp4" />
-        </video>
-      `;
+      window.renderProtectedVideo(els.modalMedia, project.videoSrc, project.thumbSrc);
     } else {
-      els.modalMedia.innerHTML = `<img src="${project.imageSrc}" alt="${project.title}" />`;
+      els.modalMedia.innerHTML = `<img src="${project.imageSrc}" alt="${project.title}" draggable="false" />`;
     }
 
     els.modalBackdrop.classList.add("open");
