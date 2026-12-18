@@ -88,21 +88,21 @@
   // Zone time breakpoints inside studio-walkthrough.mp4
   const ZONES = [
     { id: "entrance", label: "01 / Exterior Entrance & Glass Doors", min: 0, max: 6.8, jump: 0.6, dock: "entrance" },
-    { id: "reels", label: "02 / Left Gallery — Vertical Reels Wall", min: 6.8, max: 15.2, jump: 11.2, dock: "ai-promo" },
+    { id: "reels", label: "02 / Left Gallery — Vertical Reels Wall", min: 6.8, max: 15.2, jump: 11.2, dock: "brand-ads" },
     { id: "cinema", label: "03 / Right Cinema — Music & 2D Wall", min: 15.2, max: 22.8, jump: 19.4, dock: "music-videos" },
     { id: "reception", label: "04 / Reception & Booking Desk", min: 22.8, max: 32.0, jump: 27.6, dock: "reception" }
   ];
 
   const REEL_CATS = [
-    { id: "ai-promo", label: "AI Promos (7)" },
-    { id: "travel", label: "Travel & Adventure (7)" },
-    { id: "ai-skills", label: "AI Skills (6)" },
+    { id: "brand-ads", label: "Brand & Commercial (7)" },
+    { id: "2d-reels", label: "2D Story & Nostalgia (5)" },
+    { id: "travel", label: "Travel & Adventure (12)" },
+    { id: "ai-skills", label: "AI & Motion Docs (9)" },
     { id: "clipping", label: "Clipping Reels (2)" },
-    { id: "brand-ads", label: "Brand & Commercial (2)" },
     { id: "real-estate", label: "Real Estate (1)" },
     { id: "workflow", label: "AI Workflow (2)" }
   ];
-  let activeReelCat = "ai-promo";
+  let activeReelCat = "brand-ads";
 
   function buildCard(item) {
     const isPortrait = item.aspect === "9:16";

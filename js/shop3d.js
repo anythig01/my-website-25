@@ -342,7 +342,7 @@
   scene.add(entranceWarmSpot);
 
   const aisleLights = [];
-  for (let z = -8; z >= -58; z -= 12.5) {
+  for (let z = -8; z >= -74; z -= 13.0) {
     const warmLight = new THREE.PointLight(0xffe4c4, 2.8, 22, 1.5);
     warmLight.position.set(0, 5.8, z);
     scene.add(warmLight);
@@ -354,7 +354,7 @@
      ------------------------------------------------------------------------ */
   // Real-time planar reflector beneath semi-transparent marble layer (interior)
   if (typeof THREE.Reflector !== "undefined") {
-    const mirrorGeo = new THREE.PlaneGeometry(20.4, 66);
+    const mirrorGeo = new THREE.PlaneGeometry(20.4, 82);
     const floorMirror = new THREE.Reflector(mirrorGeo, {
       clipBias: 0.003,
       textureWidth: Math.min(1024, window.innerWidth),
@@ -362,11 +362,11 @@
       color: 0x555c6e
     });
     floorMirror.rotation.x = -Math.PI / 2;
-    floorMirror.position.set(0, 0.0, -33);
+    floorMirror.position.set(0, 0.0, -41);
     scene.add(floorMirror);
 
     const marbleOverlay = new THREE.Mesh(
-      new THREE.PlaneGeometry(20.4, 66),
+      new THREE.PlaneGeometry(20.4, 82),
       new THREE.MeshStandardMaterial({
         map: marbleTex,
         transparent: true,
@@ -376,15 +376,15 @@
       })
     );
     marbleOverlay.rotation.x = -Math.PI / 2;
-    marbleOverlay.position.set(0, 0.004, -33);
+    marbleOverlay.position.set(0, 0.004, -41);
     scene.add(marbleOverlay);
   } else {
     const fallbackFloor = new THREE.Mesh(
-      new THREE.PlaneGeometry(20.4, 66),
+      new THREE.PlaneGeometry(20.4, 82),
       new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.2, metalness: 0.25 })
     );
     fallbackFloor.rotation.x = -Math.PI / 2;
-    fallbackFloor.position.set(0, 0, -33);
+    fallbackFloor.position.set(0, 0, -41);
     scene.add(fallbackFloor);
   }
 
@@ -418,22 +418,22 @@
   /* ------------------------------------------------------------------------
      Architectural Interior Shell, Wood Accent Baffles & Track Lighting
      ------------------------------------------------------------------------ */
-  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6.8, 66), concreteWallMat);
-  leftWall.position.set(-10.2, 3.4, -33);
-  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6.8, 66), concreteWallMat);
-  rightWall.position.set(10.2, 3.4, -33);
+  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6.8, 82), concreteWallMat);
+  leftWall.position.set(-10.2, 3.4, -41);
+  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.4, 6.8, 82), concreteWallMat);
+  rightWall.position.set(10.2, 3.4, -41);
   const backWall = new THREE.Mesh(new THREE.BoxGeometry(20.8, 6.8, 0.5), concreteWallMat);
-  backWall.position.set(0, 3.4, -65.5);
+  backWall.position.set(0, 3.4, -81.5);
   const ceiling = new THREE.Mesh(
-    new THREE.PlaneGeometry(20.8, 66),
+    new THREE.PlaneGeometry(20.8, 82),
     new THREE.MeshStandardMaterial({ color: 0x0b0d13, roughness: 0.9, side: THREE.DoubleSide })
   );
   ceiling.rotation.x = Math.PI / 2;
-  ceiling.position.set(0, 6.6, -33);
+  ceiling.position.set(0, 6.6, -41);
   scene.add(leftWall, rightWall, backWall, ceiling);
 
   // Vertical Fluted Walnut Slats separating Gallery Zones
-  [-25.8, -46.0].forEach((zPos) => {
+  [-26.5, -52.5].forEach((zPos) => {
     [-9.88, 9.88].forEach((xPos) => {
       const slatPanel = new THREE.Mesh(new THREE.BoxGeometry(0.18, 6.4, 2.1), woodPanelMat);
       slatPanel.position.set(xPos, 3.2, zPos);
@@ -452,11 +452,11 @@
   });
 
   [-6.2, 6.2].forEach((railX) => {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 62), brushedMetalMat);
-    rail.position.set(railX, 6.45, -33);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 78), brushedMetalMat);
+    rail.position.set(railX, 6.45, -41);
     scene.add(rail);
 
-    for (let z = -5; z >= -58; z -= 5.5) {
+    for (let z = -5; z >= -74; z -= 5.8) {
       const can = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.28, 16), brushedMetalMat);
       can.position.set(railX, 6.25, z);
       can.rotation.z = railX < 0 ? 0.38 : -0.38;
@@ -475,8 +475,8 @@
 
   // Recessed Ceiling Cove Lighting Strips
   [-9.85, 9.85].forEach((cx) => {
-    const cove = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 63), coveAccentMat);
-    cove.position.set(cx, 6.48, -33);
+    const cove = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 79), coveAccentMat);
+    cove.position.set(cx, 6.48, -41);
     scene.add(cove);
   });
 
@@ -499,8 +499,8 @@
     scene.add(bench);
   }
   addLoungeBench(-14);
-  addLoungeBench(-35);
-  addLoungeBench(-50);
+  addLoungeBench(-39);
+  addLoungeBench(-62);
 
   /* ------------------------------------------------------------------------
      Realistic Storefront & Frameless Tempered Glass Automatic Sliding Doors
@@ -680,17 +680,17 @@
   }
 
   const byCat = (cat) => allDisplays.filter((p) => p.category === cat);
-  const aiPromos = byCat("ai-promo");
+  const brandAds = byCat("brand-ads");
   const music2d = byCat("music-videos");
   const travel = byCat("travel");
   const aiSkills = byCat("ai-skills");
-  const clippingBrand = [...byCat("clipping"), ...byCat("brand-ads")];
+  const reelsAndClipping = [...byCat("2d-reels"), ...byCat("clipping")];
   const realEstateWorkflow = [...byCat("real-estate"), ...byCat("workflow")];
 
-  // AISLE 1 LEFT: AI Promotional Reels (10)
-  addSectionSign("AI PROMOTIONAL REELS", "CANVA AI COMMERCIAL CAMPAIGNS", -9.5, 4.9, -13.5, Math.PI / 2, "#6ce5ff");
-  aiPromos.forEach((p, i) => {
-    createOLEDMonitor(p, allDisplays.indexOf(p), -9.35, 2.35, -4.5 - i * 2.0, Math.PI / 2 - 0.06);
+  // AISLE 1 LEFT: Brand & Commercial Ads (7)
+  addSectionSign("BRAND & COMMERCIAL", "SM COLLECTION • RENBUKAI • BESPOKE ADS", -9.5, 4.9, -13.5, Math.PI / 2, "#6ce5ff");
+  brandAds.forEach((p, i) => {
+    createOLEDMonitor(p, allDisplays.indexOf(p), -9.35, 2.35, -4.5 - i * 2.7, Math.PI / 2 - 0.06);
   });
 
   // AISLE 1 RIGHT: Music & 2D Animation (7)
@@ -699,47 +699,47 @@
     createOLEDMonitor(p, allDisplays.indexOf(p), 9.35, 2.55, -5.0 - i * 3.3, -Math.PI / 2 + 0.06);
   });
 
-  // AISLE 2 LEFT: Travel & Adventure (8)
-  addSectionSign("TRAVEL & ADVENTURE", "RAFTING • BUNGY • HIMALAYAS", -9.5, 4.9, -35.0, Math.PI / 2, "#52f2a8");
+  // AISLE 2 LEFT: Travel & Adventure (12)
+  addSectionSign("TRAVEL & ADVENTURE", "RAFTING • BUNGY • HIMALAYAN EXPEDITION", -9.5, 4.9, -39.5, Math.PI / 2, "#52f2a8");
   travel.forEach((p, i) => {
     createOLEDMonitor(
       p,
       allDisplays.indexOf(p),
       -9.35,
       p.aspect === "16:9" ? 2.55 : 2.35,
-      -27.2 - i * 2.25,
+      -28.5 - i * 2.0,
       Math.PI / 2 - 0.06
     );
   });
 
-  // AISLE 2 RIGHT: AI Skills (6)
-  addSectionSign("AI SKILLS & VFX", "GENERATIVE CINEMA • SFX • 4K", 9.5, 4.9, -35.5, -Math.PI / 2, "#ffe08a");
+  // AISLE 2 RIGHT: AI & Motion Docs (9)
+  addSectionSign("AI & MOTION DOCS", "SCIENCE • MYTHOLOGY • GENERATIVE VFX", 9.5, 4.9, -39.5, -Math.PI / 2, "#ffe08a");
   aiSkills.forEach((p, i) => {
-    createOLEDMonitor(p, allDisplays.indexOf(p), 9.35, 2.35, -29.5 - i * 2.35, -Math.PI / 2 + 0.06);
+    createOLEDMonitor(p, allDisplays.indexOf(p), 9.35, 2.35, -29.0 - i * 2.55, -Math.PI / 2 + 0.06);
   });
 
-  // AISLE 3 LEFT: Clipping & Brand Commercials (4)
-  addSectionSign("CLIPPING & BRAND ADS", "NAINITAL • SM COLLECTION", -9.5, 4.9, -51.5, Math.PI / 2, "#ff7eb6");
-  clippingBrand.forEach((p, i) => {
-    createOLEDMonitor(p, allDisplays.indexOf(p), -9.35, 2.35, -47.5 - i * 2.45, Math.PI / 2 - 0.06);
+  // AISLE 3 LEFT: 2D Story & Clipping (7)
+  addSectionSign("2D NOSTALGIA & CLIPPING", "CODED 2D CUTOUTS • DOCUMENTARY CLIPS", -9.5, 4.9, -62.0, Math.PI / 2, "#ff7eb6");
+  reelsAndClipping.forEach((p, i) => {
+    createOLEDMonitor(p, allDisplays.indexOf(p), -9.35, 2.35, -54.8 - i * 2.4, Math.PI / 2 - 0.06);
   });
 
   // AISLE 3 RIGHT: Real Estate & AI Workflow (3)
-  addSectionSign("REAL ESTATE & WORKFLOW", "PROPERTY EDIT • BEHIND THE SCENES", 9.5, 4.9, -51.0, -Math.PI / 2, "#6ce5ff");
+  addSectionSign("REAL ESTATE & WORKFLOW", "PROPERTY EDIT • BEHIND THE SCENES", 9.5, 4.9, -61.5, -Math.PI / 2, "#6ce5ff");
   realEstateWorkflow.forEach((p, i) => {
-    createOLEDMonitor(p, allDisplays.indexOf(p), 9.35, 2.35, -47.5 - i * 2.7, -Math.PI / 2 + 0.06);
+    createOLEDMonitor(p, allDisplays.indexOf(p), 9.35, 2.35, -56.5 - i * 3.0, -Math.PI / 2 + 0.06);
   });
 
   // BACK WALL: Sculpted Marble + Walnut Reception & Booking Desk
   const deskBase = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.05, 1.35), woodPanelMat);
-  deskBase.position.set(0, 0.525, -60.5);
+  deskBase.position.set(0, 0.525, -76.5);
   const deskTop = new THREE.Mesh(
     new THREE.BoxGeometry(5.76, 0.09, 1.5),
     new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.18, metalness: 0.2 })
   );
-  deskTop.position.set(0, 1.09, -60.5);
+  deskTop.position.set(0, 1.09, -76.5);
   const deskLed = new THREE.Mesh(new THREE.BoxGeometry(5.4, 0.04, 0.05), coveAccentMat);
-  deskLed.position.set(0, 1.02, -59.8);
+  deskLed.position.set(0, 1.02, -75.8);
   scene.add(deskBase, deskTop, deskLed);
 
   const contactTex = createGallerySignTexture(
@@ -751,12 +751,12 @@
     "#0d1018"
   );
   const contactFrame = new THREE.Mesh(new THREE.BoxGeometry(7.35, 1.8, 0.08), brushedMetalMat);
-  contactFrame.position.set(0, 3.25, -64.1);
+  contactFrame.position.set(0, 3.25, -80.1);
   const contactBoard = new THREE.Mesh(
     new THREE.PlaneGeometry(7.15, 1.64),
     new THREE.MeshBasicMaterial({ map: contactTex })
   );
-  contactBoard.position.set(0, 3.25, -64.04);
+  contactBoard.position.set(0, 3.25, -80.04);
   contactBoard.userData = { isContactBoard: true };
   scene.add(contactFrame, contactBoard);
   screenInteractables.push(contactBoard);
@@ -845,13 +845,13 @@
 
   const ZONES = {
     outside: { x: 0, z: 11.2, yaw: 0, pitch: 0.04 },
-    "ai-promo": { x: -2.2, z: -13.5, yaw: Math.PI / 2, pitch: 0.02 },
+    "brand-ads": { x: -2.2, z: -13.5, yaw: Math.PI / 2, pitch: 0.02 },
     "music-videos": { x: 2.2, z: -14.5, yaw: -Math.PI / 2, pitch: 0.03 },
-    travel: { x: -2.2, z: -35.0, yaw: Math.PI / 2, pitch: 0.02 },
-    "ai-skills": { x: 2.2, z: -35.5, yaw: -Math.PI / 2, pitch: 0.02 },
-    "clipping-brand": { x: -2.2, z: -51.5, yaw: Math.PI / 2, pitch: 0.02 },
-    "real-estate": { x: 2.2, z: -50.8, yaw: -Math.PI / 2, pitch: 0.02 },
-    contact: { x: 0, z: -55.5, yaw: 0, pitch: 0.04 }
+    travel: { x: -2.2, z: -39.5, yaw: Math.PI / 2, pitch: 0.02 },
+    "ai-skills": { x: 2.2, z: -39.5, yaw: -Math.PI / 2, pitch: 0.02 },
+    "2d-clipping": { x: -2.2, z: -62.0, yaw: Math.PI / 2, pitch: 0.02 },
+    "real-estate": { x: 2.2, z: -59.5, yaw: -Math.PI / 2, pitch: 0.02 },
+    contact: { x: 0, z: -71.5, yaw: 0, pitch: 0.04 }
   };
 
   function jumpToZone(zoneId) {
@@ -947,7 +947,7 @@
 
   function clampCamera() {
     camera.position.x = Math.max(-6.8, Math.min(6.8, camera.position.x));
-    camera.position.z = Math.max(-58.5, Math.min(13.5, camera.position.z));
+    camera.position.z = Math.max(-74.5, Math.min(13.5, camera.position.z));
   }
 
   /* ------------------------------------------------------------------------
